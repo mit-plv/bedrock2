@@ -1,0 +1,7 @@
+pre-all::
+	if rocq --version | grep -q '9.2\|9.3' ; then \
+	  for f in $(shell grep "mp_lia zchecker" $$(find . -name "*.v") | cut -d: -f1) ; do \
+	    sed -i.bak 's/mp_lia zchecker/xlia zchecker/' $${f} ; \
+	    $(RM) $${f}.bak ; \
+	  done ; \
+	fi
