@@ -372,7 +372,7 @@ Section WithParameters.
     3: {
 
     refine (Loops.tailrec_earlyout
-      (HList.polymorphic_list.cons (list byte) (HList.polymorphic_list.cons (mem -> Prop) HList.polymorphic_list.nil))
+      (@HList.polymorphic_list.cons Type (list byte) (HList.polymorphic_list.cons (mem -> Prop) HList.polymorphic_list.nil))
       ["buf";"num_bytes";"i";"read";"err"]
       (fun v scratch R t m buf num_bytes_loop i read err => PrimitivePair.pair.mk (
         Zmod.unsigned err = 0 /\ Zmod.unsigned i <= Zmod.unsigned num_bytes /\

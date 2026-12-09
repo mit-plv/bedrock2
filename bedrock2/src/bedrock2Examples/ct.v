@@ -103,7 +103,7 @@ Proof.
   repeat straightline.
 
   refine ((LeakageLoops.tailrec_earlyout
-    (HList.polymorphic_list.cons (list byte)
+    (@HList.polymorphic_list.cons Type (list byte)
     (HList.polymorphic_list.cons (_ -> Prop)
     HList.polymorphic_list.nil))
     ["dst";"n";"i";"c"])

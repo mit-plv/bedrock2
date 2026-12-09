@@ -782,7 +782,7 @@ Section WithParameters.
     eexists; split; repeat (straightline; intuition eauto).
 
     refine (Loops.tailrec_earlyout
-      (HList.polymorphic_list.cons (list Byte.byte) (HList.polymorphic_list.cons (mem -> Prop) HList.polymorphic_list.nil))
+      (@HList.polymorphic_list.cons Type (list Byte.byte) (HList.polymorphic_list.cons (mem -> Prop) HList.polymorphic_list.nil))
       ["p";"l";"err"]
       (fun v bs R t m p l err => PrimitivePair.pair.mk (
          Zmod.unsigned l = length bs /\
