@@ -506,7 +506,7 @@ Section WithWordAndMem.
       repeat match goal with
              | H: (_ && _)%bool = true |- _ => apply Bool.andb_true_iff in H
              | H: _ /\ _ |- _ => destruct H as [? H]
-             | H: _ <? _ = true |- _ => eapply Z.ltb_lt in H
+             | H: (_ <? _) = true |- _ => eapply Z.ltb_lt in H
              | H: (_ <=? _)%nat = true |- _ => eapply Nat.leb_le in H
              end.
 
