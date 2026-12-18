@@ -1,6 +1,7 @@
 (* Z-ify word expressions in an undoable (unzify) way *)
 
 Require Import Coq.ZArith.ZArith Coq.micromega.Lia.
+Require Import bedrock2.MicromegaCompat.
 Require Import coqutil.Word.Bitwidth coqutil.Word.Properties.
 Require Import coqutil.Z.Lia.
 Require Import coqutil.Datatypes.ZList.

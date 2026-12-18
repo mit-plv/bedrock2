@@ -1,5 +1,6 @@
 Require Import Coq.ZArith.ZArith. Local Open Scope Z_scope.
 Require Import Coq.micromega.Lia.
+Require Import bedrock2.MicromegaCompat.
 Require Import coqutil.Z.Lia.
 Require Import Coq.Strings.String.
 Require Import coqutil.Tactics.rdelta.

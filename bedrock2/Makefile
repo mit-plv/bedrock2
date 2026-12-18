@@ -12,6 +12,17 @@ default_target: all
 SRCDIR := $(shell cygpath -m "$$(pwd)" 2>/dev/null || pwd)/src/bedrock2
 EXDIR := $(shell cygpath -m "$$(pwd)" 2>/dev/null || pwd)/src/bedrock2Examples
 
+MICROMEGA_COMPAT := $(SRCDIR)/MicromegaCompat.v
+OLD_MICROMEGA_COMPAT := $(strip $(shell cat $(MICROMEGA_COMPAT) 2>/dev/null))
+ifeq ($(shell "$(COQBIN)rocq" --version | grep -q '9\.1\|9\.2\|9\.3' && echo old),old)
+NEW_MICROMEGA_COMPAT := From Stdlib Require Import Lia. Tactic Notation "mp_lia" tactic3(t) := xlia t.
+else
+NEW_MICROMEGA_COMPAT := From Stdlib Require Import Lia.
+endif
+ifneq ($(OLD_MICROMEGA_COMPAT),$(NEW_MICROMEGA_COMPAT))
+$(shell printf '%s\n' '$(NEW_MICROMEGA_COMPAT)' > $(MICROMEGA_COMPAT))
+endif
+
 VS_NOEX:=$(shell find $(SRCDIR) -type f -name '*.v')
 VS_EX:=$(shell find $(EXDIR) -type f -name '*.v')
 
@@ -134,7 +145,7 @@ clean:: Makefile.coq.noex Makefile.coq.ex
 	$(MAKE) -f Makefile.coq.noex clean
 	$(MAKE) -f Makefile.coq.ex clean
 	find . -type f \( -name '*~' -o -name '*.aux' -o -name '.lia.cache' -o -name '.nia.cache' \) -delete
-	rm -f Makefile.coq.noex Makefile.coq.noex.conf Makefile.coq.ex Makefile.coq.ex.conf _CoqProject special/BytedumpTest.out
+	rm -f Makefile.coq.noex Makefile.coq.noex.conf Makefile.coq.ex Makefile.coq.ex.conf _CoqProject special/BytedumpTest.out $(MICROMEGA_COMPAT)
 
 install_noex::
 	$(MAKE) -f Makefile.coq.noex install

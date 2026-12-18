@@ -1,5 +1,6 @@
 Require Import Coq.ZArith.ZArith. Local Open Scope Z_scope.
 Require Import Coq.micromega.Lia.
+Require Import bedrock2.MicromegaCompat.
 Require Import coqutil.Word.Bitwidth coqutil.Word.Properties.
 Require Import coqutil.Map.Interface coqutil.Map.OfListWord coqutil.Map.Memory coqutil.Word.LittleEndianList.
 Require Import coqutil.Datatypes.ZList. Import ZList.List.ZIndexNotations.

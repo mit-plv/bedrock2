@@ -17,7 +17,7 @@ top_cmd = [coqbin + "rocq", "top", "-q", "-quiet"]
 # use os.fsencode to get bytes, as per https://stackoverflow.com/a/27185688/377022
 p = subprocess.run(top_cmd + COQFLAGS, stdout=subprocess.PIPE, stderr=subprocess.PIPE, input=os.fsencode(f"""
 Require bedrock2.PrintListByte {sys.argv[1].rsplit(".", 1)[0]}.
-Local Set Printing Width 2147483647.
+Local Set Printing Width 1073741823.
 Goal True.
   idtac "COQBUG(15373)".
   idtac "LINE_SEPARATOR_LOTTERY".
