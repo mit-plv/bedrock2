@@ -1,5 +1,6 @@
 Require Import Ltac2.Ltac2.
 Require Import Coq.micromega.Lia.
+Require Import bedrock2.MicromegaCompat.
 Require Import coqutil.Map.Interface.
 Require Import coqutil.Word.Bitwidth.
 Require Import coqutil.Tactics.fold_hyps coqutil.Tactics.foreach_hyp.
