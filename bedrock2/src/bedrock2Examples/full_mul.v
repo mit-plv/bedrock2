@@ -102,16 +102,21 @@ Proof.
   specialize (mask_is_mod ll).
   specialize (mask_is_mod lh).
   specialize (mask_is_mod hl).
-  specialize (mul_half_words (Zmod.and a M) (Zmod.and b M)).
-  specialize (mul_half_words (Zmod.and a M) (Zmod.sru b 32)).
-  specialize (mul_half_words (Zmod.sru a 32) (Zmod.and b M)).
+  intros.
+  assert (Zmod.unsigned (Zmod.and a M) < 2^32) as Hal by ZnWords.
+  assert (Zmod.unsigned (Zmod.and b M) < 2^32) as Hbl by ZnWords.
+  assert (Zmod.unsigned (Zmod.sru a 32) < 2^32) as Hah by ZnWords.
+  assert (Zmod.unsigned (Zmod.sru b 32) < 2^32) as Hbh by ZnWords.
+  specialize (mul_half_words (Zmod.and a M) (Zmod.and b M) Hal Hbl).
+  specialize (mul_half_words (Zmod.and a M) (Zmod.sru b 32) Hal Hbh).
+  specialize (mul_half_words (Zmod.sru a 32) (Zmod.and b M) Hah Hbl).
   specialize
-    (mul_half_words (Zmod.sru a 32) (Zmod.sru b 32)).
+    (mul_half_words (Zmod.sru a 32) (Zmod.sru b 32) Hah Hbh).
   specialize
-    (mul32_ub (Zmod.and a M) (Zmod.sru b 32)).
+    (mul32_ub (Zmod.and a M) (Zmod.sru b 32) Hal Hbh).
   specialize
-    (mul32_ub (Zmod.sru a 32) (Zmod.and b M)).
+    (mul32_ub (Zmod.sru a 32) (Zmod.and b M) Hah Hbl).
   specialize
-    (mul32_ub (Zmod.sru a 32) (Zmod.sru b 32)).
+    (mul32_ub (Zmod.sru a 32) (Zmod.sru b 32) Hah Hbh).
   Time ZnWords.
 Qed.
