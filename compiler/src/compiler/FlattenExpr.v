@@ -314,14 +314,14 @@ Section FlattenExpr1.
   Ltac pose_flatten_var_ineqs :=
     repeat match goal with
     (* fresh var usage: new fresh vars are a subset of old fresh vars: *)
-    | H: _ |- _ => unique eapply flattenExpr_freshVarUsage in copy of H
-    | H: _ |- _ => unique eapply flattenExprs_freshVarUsage in copy of H
-    | H: _ |- _ => unique eapply flattenExprAsBoolExpr_freshVarUsage in copy of H
-    | H: _ |- _ => unique eapply flattenStmt_freshVarUsage in copy of H
+    | H: flattenExpr _ _ _ = _ |- _ => unique eapply flattenExpr_freshVarUsage in copy of H
+    | H: flattenExprs _ _ = _ |- _ => unique eapply flattenExprs_freshVarUsage in copy of H
+    | H: flattenExprAsBoolExpr _ _ = _ |- _ => unique eapply flattenExprAsBoolExpr_freshVarUsage in copy of H
+    | H: flattenStmt _ _ = _ |- _ => unique eapply flattenStmt_freshVarUsage in copy of H
     (* a flattened statement only modifies vars obtained from the fresh var generator: *)
-    | H: _ |- _ => unique eapply flattenExpr_modVars_spec in copy of H
-    | H: _ |- _ => unique eapply flattenExprs_modVars_spec in copy of H
-    | H: _ |- _ => unique eapply flattenExprAsBoolExpr_modVars_spec in copy of H
+    | H: flattenExpr _ _ _ = _ |- _ => unique eapply flattenExpr_modVars_spec in copy of H
+    | H: flattenExprs _ _ = _ |- _ => unique eapply flattenExprs_modVars_spec in copy of H
+    | H: flattenExprAsBoolExpr _ _ = _ |- _ => unique eapply flattenExprAsBoolExpr_modVars_spec in copy of H
     (* resVar returned by flattenExpr is not in the new fresh vars
        This one has an additional disjointness hyp, so if we pose this, we have a hyp of the
        form "(forall x, _) -> _", which is not supported by the map_solver, so we
