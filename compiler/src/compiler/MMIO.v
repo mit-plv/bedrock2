@@ -100,6 +100,7 @@ Local Arguments Z.modulo : simpl never.
 Local Arguments Z.pow: simpl never.
 Local Arguments Z.sub: simpl never.
 Local Arguments Registers.reg_class.all: simpl never.
+Local Strategy 100 [Registers.reg_class.all].
 
 Section MMIO1.
   Context {iset : InstructionSet} {bitwidth_iset : FlatToRiscvCommon.bitwidth_iset 32 iset}.
